@@ -1,5 +1,5 @@
 ---
-title: "Get Started with xAIF in Python"
+title: "Quickstart: Install xAIF and Build Your First Argument Graph"
 sidebarTitle: "Quickstart"
 description: "Install xaif and build your first argument graph in under 5 minutes. Covers initialisation from text, adding components, and exporting to DataFrame."
 ---
@@ -74,13 +74,13 @@ print(aif.get_csv("locution"))
     "schemefulfillments": [],
     "descriptorfulfillments": []
   },
-  "text": "...",
+  "text": {"txt": "..."},
   "dialog": true,
-  "OVA": { ... }
+  "ova": { ... }
 }
 ```
 
-The `nodes` list contains every L-node, I-node, YA-node, and RA/CA/MA-node added so far. Each edge in `edges` records a directed `fromID → toID` connection. The `locutions` list maps each L-node to the `personID` of its speaker in `participants`.
+The `nodes` list contains every L-node, I-node, YA-node, and RA/CA/MA-node added so far. Each edge in `edges` records a directed `fromID → toID` connection. The `locutions` list maps each L-node to the `personID` of its speaker in `participants`. The `text` field is an object with a `txt` key holding the HTML-annotated source text, and `ova` holds any OVA-tool metadata (an empty object for programmatically constructed graphs).
 
 **`aif.get_csv("argument-relation")`** returns a pandas DataFrame with one row per ordered proposition pair and the following columns:
 

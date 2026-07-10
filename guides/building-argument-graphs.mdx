@@ -1,7 +1,7 @@
 ---
-title: "Build Argument Graphs with xAIF"
+title: "Build and Manage Argument Graphs with xAIF Python Library"
 sidebarTitle: "Argument Graphs"
-description: "Learn how to construct AIF argument graphs from scratch using the xAIF Python library — adding locutions, propositions, and inference, conflict, or rephrase relations."
+description: "Learn to build AIF argument graphs in xAIF by adding locutions, propositions, and inference, conflict, or rephrase relations step by step."
 ---
 
 The `AIF` class is the central object in the xAIF library. It lets you build argument graphs programmatically by adding components step by step — starting from raw text or an existing xAIF JSON structure and progressively attaching locutions, propositions, and argument relations until the full graph is formed. Each addition automatically assigns the next available ID and wires the necessary edges, so you never need to manage node or edge counters manually.

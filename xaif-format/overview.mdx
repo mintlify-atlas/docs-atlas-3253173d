@@ -1,5 +1,5 @@
 ---
-title: "xAIF Format: JSON Structure for Argument Graphs"
+title: "xAIF Format: JSON Structure for Argument Graphs Overview"
 sidebarTitle: "Overview"
 description: "xAIF is a JSON format for argument graphs. It extends AIF to support incremental argument mining with underspecified and overspecified graph structures."
 ---
@@ -8,7 +8,7 @@ xAIF (Extended Argumentation Interchange Format) is a JSON-based format derived 
 
 ## Top-level JSON structure
 
-Every xAIF document is a JSON object with four primary keys — `AIF`, `text`, `dialog`, and `OVA` — plus any number of optional extension keys added by downstream processing modules.
+Every xAIF document is a JSON object with four primary keys — `AIF`, `text`, `dialog`, and `ova` — plus any number of optional extension keys added by downstream processing modules.
 
 ```json
 {
@@ -22,7 +22,7 @@ Every xAIF document is a JSON object with four primary keys — `AIF`, `text`, `
   },
   "text": "",
   "dialog": true,
-  "OVA": {
+  "ova": {
     "firstname": "",
     "surname": "",
     "url": "",
@@ -32,6 +32,10 @@ Every xAIF document is a JSON object with four primary keys — `AIF`, `text`, `
 }
 ```
 
+<Note>
+The OVA visualisation key is serialised as lowercase `ova` by `XAIF.format()` in the Python library. Data exported directly from the OVA (Online Visualisation of Argument) web tool uses the uppercase form `OVA`. Both forms appear in the wild; treat them as equivalent when parsing xAIF documents.
+</Note>
+
 ### Top-level keys
 
 | Key | Type | Description |
@@ -39,7 +43,7 @@ Every xAIF document is a JSON object with four primary keys — `AIF`, `text`, `
 | `AIF` | object | The argument graph itself. Contains all nodes, edges, speaker mappings, and scheme annotations. |
 | `text` | string or object | The original source text. May be a plain string or an object with a `txt` key containing HTML `<span>` annotations that link character spans to node IDs (e.g. `<span class="highlighted" id="0">...</span>`). |
 | `dialog` | boolean | Set to `true` when the structure represents a multi-party dialogue (i.e. L-nodes are present). Set to `false` for monologue or proposition-only graphs. |
-| `OVA` | object | Visualisation metadata produced by the OVA (Online Visualisation of Argument) tool. Holds the annotator's name, a URL, and per-node x/y canvas coordinates alongside visibility flags. |
+| `ova` / `OVA` | object | Visualisation metadata produced by the OVA (Online Visualisation of Argument) tool. Holds the annotator's name, a URL, and per-node x/y canvas coordinates alongside visibility flags. Serialised as `ova` (lowercase) by the Python library; `OVA` (uppercase) in OVA tool exports. |
 
 ## The AIF section
 

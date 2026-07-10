@@ -1,5 +1,5 @@
 ---
-title: "Complete xAIF JSON Structure Reference"
+title: "xAIF JSON Structure Reference: Fields and Full Example"
 sidebarTitle: "Structure Reference"
 description: "Field-by-field JSON reference for xAIF documents, covering AIF nodes, edges, locutions, participants, and extension sections with a full worked example."
 ---
@@ -29,10 +29,10 @@ When the object form is used, each text span that corresponds to an argument uni
 
 Set to `true` when the document represents a multi-party dialogue (L-nodes are present and attributed to distinct speakers). Set to `false` for monologue or proposition-only argument structures.
 
-### `OVA`
+### `ova` / `OVA`
 **Type:** object — **Optional**
 
-Visualisation metadata emitted by the OVA (Online Visualisation of Argument) annotation tool. Sub-fields:
+Visualisation metadata emitted by the OVA (Online Visualisation of Argument) annotation tool. The Python library serialises this key as lowercase `ova`; data exported directly from the OVA web tool uses uppercase `OVA`. Both forms are equivalent. Sub-fields:
 
 | Sub-field | Type | Description |
 |-----------|------|-------------|
@@ -234,6 +234,7 @@ The following is the complete xAIF document for a short SNP disagreements exchan
     "schemefulfillments": null
   },
   "dialog": true,
+  "ova": [],
   "text": {
     "txt": " Speaker 1 <span class=\"highlighted\" id=\"0\">disagreements between party members are entirely to be expected.</span>.<br><br> Speaker 2 <span class=\"highlighted\" id=\"1\">the SNP has disagreements.</span>.<br><br> Speaker 1 <span class=\"highlighted\" id=\"2\">it's not uncommon for there to be disagreements between party members. </span>.<br><br>"
   }

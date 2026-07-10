@@ -69,7 +69,7 @@ print(df_locs)
 
 ## Non-Related Pairs and `relation="None"`
 
-For the `"argument-relation"` mode, `get_csv` always includes every possible ordered pair of I-nodes in the output. Pairs that are not connected by an RA, CA, or MA node appear with `relation="None"`. This design choice means you do not need to generate negative examples separately — the DataFrame is already balanced with both related and unrelated pairs, which is useful for training binary classifiers.
+For both `"argument-relation"` and `"locution"` modes, `get_csv` always appends every possible ordered pair of nodes that does not already appear as a related pair, and marks those rows with `relation="None"`. For `"argument-relation"` mode this means every unrelated ordered I-node pair is included; for `"locution"` mode every unrelated ordered L-node pair is included. This design choice means you do not need to generate negative examples separately — the DataFrame already contains both related and unrelated pairs, which is useful for training binary classifiers.
 
 To work only with proposition pairs that have an explicit relation, filter the DataFrame after export:
 

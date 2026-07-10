@@ -1,7 +1,7 @@
 ---
 title: "add_component: Add Nodes and Relations to AIF Graphs"
 sidebarTitle: "add_component"
-description: "Reference for AIF.add_component — adds locutions, propositions, argument relations, and segments to an xAIF argument graph."
+description: "Reference for AIF.add_component — adds locutions, propositions, argument relations, and segments to an xAIF argument graph in Python."
 ---
 
 `add_component` is the primary mutation method on the `AIF` class. It dispatches to a private implementation method based on the `component_type` argument, keeping the public API surface minimal while supporting four distinct graph-building operations. All changes are applied directly to the in-memory `aif` dict and are immediately reflected in `aif.nodes`, `aif.locutions`, and `aif.participants`.
@@ -100,7 +100,7 @@ Adds a relation node (RA, CA, or MA) between two existing I-nodes and creates tw
 </ParamField>
 
 <ParamField path="AR_text" type="str">
-  Optional override for the relation node's text. When provided, replaces the default text derived from `relation_type`.
+  Accepted by the signature but not used — the relation node text is always set from `relation_type` via the internal if/elif chain (`"Default Inference"` for RA, `"Default Conflict"` for CA, `"Default Rephrase"` for MA). Any value passed here will be silently overwritten.
 </ParamField>
 
 ### Example
