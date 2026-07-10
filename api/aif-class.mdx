@@ -1,0 +1,90 @@
+---
+title: "AIF Class: Python Interface for xAIF Structures"
+sidebarTitle: "AIF Class"
+description: "Complete reference for the AIF class — the primary interface for creating, manipulating, and inspecting xAIF argument graphs in Python."
+---
+
+The `AIF` class is the primary entry point for working with xAIF structures. It wraps an xAIF JSON document and exposes methods for adding components, querying the graph, and exporting data. Whether you are starting from a plain text string or loading a fully structured xAIF dict, `AIF` normalises the input into a consistent in-memory representation that all other methods operate on.
+
+## Import
+
+```python
+from xaif import AIF
+```
+
+## Constructor
+
+```python
+AIF(xaif)
+```
+
+<ParamField path="xaif" type="dict | str" required>
+  Either an xAIF-compliant dict or a plain text string.
+
+  - **dict** — The constructor reads the `AIF` key directly and populates all instance attributes from it. The dict must contain at minimum an `AIF` key whose value has `nodes`, `edges`, `locutions`, and `participants` sub-keys.
+  - **str** — The constructor calls `initilise_empty` internally, which creates one L-node and one locution attributed to `"Default Speaker"` from the provided text, then parses the resulting JSON back into a dict. This is the fastest way to bootstrap a new argument graph from raw text.
+</ParamField>
+
+## Instance Attributes
+
+After construction the following attributes are available on every `AIF` instance. They are live references into the underlying dict — mutations via `add_component` or `remove_entry` are immediately reflected.
+
+<ParamField path="xaif" type="dict">
+  The full xAIF document, including all top-level keys (`AIF`, `dialog`, `ova`, `text`).
+</ParamField>
+
+<ParamField path="aif" type="dict">
+  The `AIF` section of the document — equivalent to `xaif["AIF"]`. Contains `nodes`, `edges`, `locutions`, `participants`, `schemefulfillments`, and `descriptorfulfillments`.
+</ParamField>
+
+<ParamField path="nodes" type="list">
+  Shortcut to `aif["nodes"]`. Each entry is a dict with keys `nodeID`, `text`, and `type` (one of `"L"`, `"I"`, `"YA"`, `"RA"`, `"CA"`, `"MA"`).
+</ParamField>
+
+<ParamField path="locutions" type="list">
+  Shortcut to `aif["locutions"]`. Each entry is a dict with `nodeID` (the L-node this locution maps to) and `personID` (the participant who uttered it).
+</ParamField>
+
+<ParamField path="participants" type="list">
+  Shortcut to `aif["participants"]`. Each entry is a dict with `participantID`, `firstname`, and `surname`.
+</ParamField>
+
+## Initialisation Examples
+
+```python
+# From plain text — automatically creates an L-node and locution
+# attributed to "Default Speaker"
+aif = AIF("Climate change is accelerating.")
+```
+
+```python
+# From an existing xAIF dict
+xaif_data = {
+  "AIF": {
+    "nodes": [{"nodeID": 0, "text": "Climate change is real.", "type": "I"}],
+    "edges": [],
+    "locutions": [],
+    "participants": [],
+    "schemefulfillments": None,
+    "descriptorfulfillments": None
+  },
+  "dialog": False,
+  "ova": [],
+  "text": {"txt": "Climate change is real."}
+}
+aif = AIF(xaif_data)
+```
+
+## Related Pages
+
+<CardGroup cols={2}>
+  <Card title="add_component" icon="plus" href="/api/add-component">
+    Add locutions, propositions, argument relations, and segments to a graph.
+  </Card>
+  <Card title="Query Methods" icon="magnifying-glass" href="/api/query-methods">
+    Validate structure, look up speakers, traverse edges, and manage node IDs.
+  </Card>
+  <Card title="Export Methods" icon="arrow-up-right-from-square" href="/api/export-methods">
+    Export argument relations as DataFrames and serialise graphs to JSON.
+  </Card>
+</CardGroup>

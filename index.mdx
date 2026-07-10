@@ -1,20 +1,77 @@
 ---
-title: "Introduction"
-description: "Welcome to your project"
+title: "xAIF: Python Library for Argument Interchange Format"
+sidebarTitle: "Home"
+description: "Build, manipulate, and export AIF-compliant argument structures in Python. xAIF provides a clean API for working with argumentation graphs rooted in Inference Anchoring Theory."
 ---
 
-Write a short description of your product here. What it does, who it's for, and what they can accomplish with it.
+The **xAIF Python library** provides a programmatic interface for creating and manipulating argument structures in the Extended Argument Interchange Format (xAIF). Whether you are building argument mining pipelines, processing debate transcripts, or constructing argumentation graphs from scratch, xAIF gives you the tools to work with IAT-compliant JSON structures.
 
-<Tip>
-  Ready to make this your own? Start by editing this page. Update your `docs.json` file to customize your site. Then fill out the [Quickstart](/quickstart) page.
-</Tip>
+<CardGroup cols={2}>
+  <Card title="Introduction" icon="book-open" href="/introduction">
+    Learn what xAIF is, how it relates to AIF, and when to use this library
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Install the package and build your first argument graph in minutes
+  </Card>
+  <Card title="xAIF Format" icon="diagram-project" href="/xaif-format/overview">
+    Understand the JSON structure: nodes, edges, locutions, and participants
+  </Card>
+  <Card title="API Reference" icon="code" href="/api/aif-class">
+    Complete reference for the AIF class and all its methods
+  </Card>
+</CardGroup>
 
-<Card title="Quickstart" icon="rocket" href="/quickstart">
-  This card links to the quickstart page in your project.
-</Card>
-<Card title="Components" icon="puzzle-piece" href="https://mintlify.com/docs/components">
-  Add cards, callouts, steps, tabs, and more to design and structure your pages.
-</Card>
-<Card title="Settings" icon="gear" href="https://mintlify.com/docs/organize/settings">
-  Set your site name, branding, and navigation in the `docs.json` file.
-</Card>
+## What is xAIF?
+
+xAIF (Extended Argument Interchange Format) is a JSON-based standard for representing argumentation structures. It extends the original AIF specification to support both underspecified and overspecified argument graphs — making it suitable for incremental argument mining pipelines, dialogue processing, and annotation workflows.
+
+The xAIF library gives you a Python class (`AIF`) that wraps an xAIF JSON document and exposes methods to:
+
+- Add **locutions** (speaker turns), **propositions** (I-nodes), and **argument relations** (inference, conflict, rephrase)
+- Validate and inspect the graph structure
+- Export proposition pairs and their relations as pandas DataFrames
+
+<Steps>
+  <Step title="Install xAIF">
+    ```bash
+    pip install xaif
+    ```
+  </Step>
+  <Step title="Import and initialise">
+    ```python
+    from xaif import AIF
+
+    aif = AIF("Climate change is real. Evidence supports this.")
+    ```
+  </Step>
+  <Step title="Add components">
+    ```python
+    aif.add_component(component_type="proposition", Lnode_ID=0, proposition="Climate change is real.")
+    aif.add_component(component_type="argument_relation", relation_type="RA", iNode_ID1=2, iNode_ID2=0)
+    ```
+  </Step>
+  <Step title="Export and inspect">
+    ```python
+    import json
+    print(json.dumps(aif.xaif, indent=2))
+    print(aif.get_csv("argument-relation"))
+    ```
+  </Step>
+</Steps>
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Node Types" icon="circle-nodes" href="/xaif-format/node-types">
+    L, I, RA, CA, MA, YA, and TA nodes — all the building blocks of AIF argument graphs
+  </Card>
+  <Card title="Build Argument Graphs" icon="sitemap" href="/guides/building-argument-graphs">
+    Step-by-step guide to constructing argument structures programmatically
+  </Card>
+  <Card title="Dialogue Processing" icon="comments" href="/guides/working-with-dialogue">
+    Work with multi-speaker dialogues: locutions, participants, and turn entries
+  </Card>
+  <Card title="Export to CSV" icon="table" href="/guides/exporting-data">
+    Export argument relations and locutions as pandas DataFrames for ML pipelines
+  </Card>
+</CardGroup>

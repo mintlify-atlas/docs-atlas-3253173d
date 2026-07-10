@@ -1,0 +1,80 @@
+---
+title: "xAIF Format: JSON Structure for Argument Graphs"
+sidebarTitle: "Overview"
+description: "xAIF is a JSON format for argument graphs. It extends AIF to support incremental argument mining with underspecified and overspecified graph structures."
+---
+
+xAIF (Extended Argumentation Interchange Format) is a JSON-based format derived from the [AIF specification](https://www.arg-tech.org/wp-content/uploads/2011/09/aif-spec.pdf) (Argumentation Interchange Format), designed to serve as the interchange layer for argument mining and annotation pipelines. Where standard AIF enforces strict constraints — such as requiring every relation to have exactly one consequent and at least one antecedent — xAIF relaxes those constraints to accommodate both **underspecified** graphs (incomplete or evolving structures built piecemeal) and **overspecified** graphs (structures carrying additional intermediate annotations beyond the formal AIF core). This makes xAIF suitable as the interlingua for the open argument mining framework, functioning as both input and output for all its modules.
+
+## Top-level JSON structure
+
+Every xAIF document is a JSON object with four primary keys — `AIF`, `text`, `dialog`, and `OVA` — plus any number of optional extension keys added by downstream processing modules.
+
+```json
+{
+  "AIF": {
+    "nodes": [],
+    "edges": [],
+    "schemefulfillments": [],
+    "descriptorfulfillments": [],
+    "participants": [],
+    "locutions": []
+  },
+  "text": "",
+  "dialog": true,
+  "OVA": {
+    "firstname": "",
+    "surname": "",
+    "url": "",
+    "nodes": [],
+    "edges": []
+  }
+}
+```
+
+### Top-level keys
+
+| Key | Type | Description |
+|-----|------|-------------|
+| `AIF` | object | The argument graph itself. Contains all nodes, edges, speaker mappings, and scheme annotations. |
+| `text` | string or object | The original source text. May be a plain string or an object with a `txt` key containing HTML `<span>` annotations that link character spans to node IDs (e.g. `<span class="highlighted" id="0">...</span>`). |
+| `dialog` | boolean | Set to `true` when the structure represents a multi-party dialogue (i.e. L-nodes are present). Set to `false` for monologue or proposition-only graphs. |
+| `OVA` | object | Visualisation metadata produced by the OVA (Online Visualisation of Argument) tool. Holds the annotator's name, a URL, and per-node x/y canvas coordinates alongside visibility flags. |
+
+## The AIF section
+
+The `AIF` object holds the complete argument graph as a set of arrays.
+
+| Key | Description |
+|-----|-------------|
+| `nodes` | All graph nodes — locutions, propositions, and relation nodes — each typed with a `type` field. |
+| `edges` | Directed edges between nodes, encoding the graph topology. |
+| `locutions` | Mappings from L-node IDs to participant IDs, optionally with timestamps. |
+| `participants` | Speaker definitions: a participant ID, first name, and surname. |
+| `schemefulfillments` | Associations between relation nodes (RA, CA, MA, YA, TA) and argument scheme IDs from a scheme ontology. May be `null`. |
+| `descriptorfulfillments` | Descriptor-level scheme annotations. May be `null` or an empty array. |
+
+## Extension fields
+
+Downstream argument mining modules can attach their output directly to the top-level xAIF document under custom keys. Common extension fields include:
+
+- **`actors`** — NER and entity-linking output: I-node character spans mapped to URI-identified entities, plus a deduplicated participant list.
+- **`assumptions`**, **`decisive_conditions`**, **`events`**, **`evidences`** — structured extractions keyed by node ID.
+- **`propositionTypes`** — per-node proposition classification output (e.g. `fact`, `value`, `policy`).
+- **`locations`**, **`observations`**, **`risksOpportunities`**, **`hypotheses`**, **`meansObjectives`** — domain-specific annotation layers.
+
+Each extension field is an object whose `nodes` array contains entries that reference existing `nodeID` values in `AIF.nodes`.
+
+## Explore further
+
+<CardGroup cols={2}>
+  <Card title="Node Types" icon="circle-nodes" href="/xaif-format/node-types">
+    Learn about the seven AIF node types — L, I, RA, CA, MA, YA, and TA — and how each is structured in JSON.
+  </Card>
+  <Card title="Edges & Relations" icon="arrows-split-up-and-left" href="/xaif-format/edges-and-relations">
+    Understand how edges connect nodes, how locutions map speakers to text, and how participants are identified.
+  </Card>
+  <Card title="Structure Reference" icon="brackets-curly" href="/xaif-format/structure-reference">
+    A complete field-by-field JSON schema reference for xAIF documents, including a full worked example.
+  </Card>
+</CardGroup>

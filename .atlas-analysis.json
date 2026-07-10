@@ -1,0 +1,80 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "xAIF Python Library",
+  "projectDescription": "A Python library for working with the Extended Argument Interchange Format (xAIF), providing utilities to create, validate, traverse, and manipulate AIF-compliant JSON argumentation structures.",
+  "theme": "luma",
+  "primaryColor": "#40993e",
+  "lightColor": "#183018",
+  "darkColor": "#e4e8e4",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "xAIF Format",
+            "pages": [
+              "xaif-format/overview",
+              "xaif-format/node-types",
+              "xaif-format/edges-and-relations",
+              "xaif-format/structure-reference"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/building-argument-graphs",
+              "guides/working-with-dialogue",
+              "guides/exporting-data"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "AIF Class",
+            "pages": [
+              "api/aif-class",
+              "api/add-component",
+              "api/query-methods",
+              "api/export-methods"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Create xAIF-compliant argument structures from raw text or existing JSON",
+    "Add locutions, propositions, and argument relations programmatically",
+    "Support for all AIF node types: L, I, RA, CA, MA, YA, TA",
+    "Validate and traverse AIF graph structures",
+    "Export argument relations and locutions as CSV/pandas DataFrames",
+    "Handle both simple monologue and multi-speaker dialogue formats",
+    "Auto-assignment of node and edge IDs",
+    "Inference Anchoring Theory (IAT) compatible structure"
+  ],
+  "publicApiSurface": [
+    "AIF(xaif) — constructor accepting xAIF dict or plain text string",
+    "AIF.add_component(component_type, **kwargs) — add locution, proposition, argument_relation, or segment",
+    "AIF.get_csv(relation_type) — export 'argument-relation' or 'locution' as a pandas DataFrame",
+    "AIF.is_valid_json_aif() — validate that required AIF keys are present",
+    "AIF.is_json_aif_dialog() — check whether the xAIF structure represents a dialogue",
+    "AIF.get_speaker(node_id) — retrieve speaker name for a given node ID",
+    "AIF.get_next_max_id(component_type, id_key_word) — get next available node/edge ID",
+    "AIF.get_i_node_ya_nodes_for_l_node(Lnode_ID) — traverse edges to find I-node and YA-node for an L-node",
+    "AIF.remove_entry(Lnode_ID) — remove a locution and its associated nodes/edges",
+    "AIF.get_xAIF_arrays(aif_section, xaif_elements) — extract multiple fields from AIF section",
+    "AIF.create_turn_entry(...) — create locution nodes from turn data",
+    "XAIF.format(...) — static method to serialize an xAIF structure to JSON string"
+  ]
+}
